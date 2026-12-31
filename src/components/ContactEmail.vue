@@ -1,3 +1,3 @@
 <template>
-  <a href="mailto:hello@example.com" data-placeholder="Contact email">[contact email]</a>
+  <a href="mailto:hello@myparentsbutler.com">hello@myparentsbutler.com</a>
 </template>
