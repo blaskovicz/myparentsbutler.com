@@ -78,3 +78,23 @@ export function formatEmail(m: ContactMessage, fromStaging: boolean): { subject:
     ].join('\n'),
   };
 }
+
+/** The confirmation the visitor gets, one paragraph per line. */
+export const CONFIRMATION = [
+  'Thank you for reaching out to My Parents’ Butler. We’re reviewing your request and will write back to set up a time to talk.',
+  'Want to add anything? Just reply to this email.',
+];
+export const CONFIRMATION_SAFETY =
+  'Please don’t send passwords, account numbers, Social Security numbers or medical details by email.';
+
+export function formatConfirmation(fromStaging: boolean): { subject: string; text: string } {
+  return {
+    subject: `${fromStaging ? '[staging] ' : ''}We received your request`,
+    text: [
+      'We received your request.',
+      ...CONFIRMATION,
+      CONFIRMATION_SAFETY,
+      'You got this because someone used this address on the contact form at myparentsbutler.com. If that wasn’t you, you can ignore it.',
+    ].join('\n\n'),
+  };
+}
