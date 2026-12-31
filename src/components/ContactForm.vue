@@ -7,6 +7,7 @@ import Message from 'primevue/message';
 import Textarea from 'primevue/textarea';
 import { HELP_FOR, INTERESTS, parseContact } from '../../functions/src/contact';
 import { track } from '../analytics';
+import { prepareToSend } from '../send';
 import ContactEmail from './ContactEmail.vue';
 
 const interests = defineModel<string[]>('interests', { required: true });
@@ -16,15 +17,6 @@ const state = ref<'editing' | 'sending' | 'sent'>('editing');
 const problem = ref('');
 const problemField = ref('');
 const thanks = useTemplateRef<HTMLElement>('thanks');
-
-// Firebase and the spam check only load once someone starts filling in the form.
-const loadSender = () => import('../send');
-let warmedUp = false;
-function warmUp() {
-  if (warmedUp) return;
-  warmedUp = true;
-  loadSender().catch(() => {});
-}
 
 async function submit() {
   const data = { ...fields, interests: [...interests.value] };
@@ -41,8 +33,7 @@ async function submit() {
   problemField.value = '';
   state.value = 'sending';
   try {
-    const { sendContactMessage } = await loadSender();
-    await sendContactMessage(data);
+    await prepareToSend()(data);
     track('generate_lead');
     state.value = 'sent';
     await nextTick();
@@ -60,7 +51,7 @@ async function submit() {
     <p>We’ll write back to set up a time to talk.</p>
   </div>
 
-  <form v-else class="panel" novalidate @submit.prevent="submit" @focusin="warmUp">
+  <form v-else class="panel" novalidate @submit.prevent="submit" @focusin.once="prepareToSend">
     <div class="field">
       <label for="name">Your name</label>
       <InputText id="name" v-model="fields.name" autocomplete="name" maxlength="100" required fluid :invalid="problemField === 'name'" aria-describedby="name-problem" />
