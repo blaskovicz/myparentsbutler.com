@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "PrimeVue 5 and its themes need a license key that is renewed every year. Version 4 is MIT.",
+      "matchPackageNames": ["primevue"],
+      "allowedVersions": "<5"
+    },
+    {
+      "matchPackageNames": ["@primeuix/themes"],
+      "allowedVersions": "<3"
+    }
+  ]
+}

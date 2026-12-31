@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Source for public/share.png (1200x630). Re-render: npm run share-image -->
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center; padding: 0 70px;
+    background: linear-gradient(#faf4e6, #f1e6cc); color: #15362c; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+  .brand { display: flex; align-items: center; gap: 18px; font: 700 34px "Iowan Old Style", Palatino, Georgia, serif; }
+  h1 { margin: 34px 0 24px; font: 700 78px/1.04 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: -1.5px; }
+  p { font-size: 29px; line-height: 1.4; color: #26302b; }
+  .card { padding: 34px; background: #fffdf8; border-radius: 30px; box-shadow: 0 18px 50px rgb(60 45 15 / 18%); font-size: 25px; line-height: 1.3; }
+  .card b { display: block; margin-bottom: 20px; font: 700 33px "Iowan Old Style", Palatino, Georgia, serif; }
+  .card div { display: grid; grid-template-columns: 34px 1fr; gap: 14px; margin-top: 16px; align-items: start; }
+  i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #1f4a3d; color: #fff; font: 700 21px sans-serif; }
+  .you { margin: 22px -14px -8px !important; padding: 14px; background: #fbeecb; border-radius: 14px; font-weight: 600; }
+  .you i { background: #e3b04b; color: #15362c; }
+</style>
+<main>
+  <div class="brand"><img src="../public/favicon.svg" width="64" height="64" alt="" />My Parents’ Butler</div>
+  <h1>Your parents’<br />to-do list,<br />off your plate.</h1>
+  <p>Mail, bills, calls and appointments.<br />Fairfield County, Connecticut</p>
+</main>
+<div class="card">
+  <b>This week for Dad</b>
+  <div><i>✓</i>Eye doctor booked</div>
+  <div><i>✓</i>Five letters, four junk</div>
+  <div class="you"><i>!</i>One needs you</div>
+</div>

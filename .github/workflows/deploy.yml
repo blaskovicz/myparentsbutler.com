@@ -1,0 +1,123 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FIREBASE: npx --yes firebase-tools@15
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: functions
+      - run: npm test
+      - run: npm run build
+        working-directory: functions
+      # These values end up in the public page, so they are variables, not secrets.
+      - run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
+          VITE_GIT_COMMIT_HASH: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  # Staging and production share this function, so a form change is live for both after merging.
+  # Needs billing on the Google project, so it stays off until FUNCTIONS_ENABLED is set.
+  deploy-functions:
+    if: github.event_name == 'push' && vars.GCP_DEPLOYER != '' && vars.FUNCTIONS_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets Google confirm this run comes from this repo, so no key is stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+        working-directory: functions
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER }}
+      - run: $FIREBASE deploy --only functions --force --project ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+
+  deploy-staging:
+    if: >-
+      !cancelled() && github.event_name == 'push' && vars.GCP_DEPLOYER != ''
+      && needs.build.result == 'success' && needs.deploy-functions.result != 'failure'
+    needs: [build, deploy-functions]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets Google confirm this run comes from this repo, so no key is stored
+    environment:
+      name: staging
+      url: https://myparentsbutler-staging.web.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER }}
+      - run: $FIREBASE deploy --only hosting --project ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+
+  # The repo is public. Pull requests from forks only build and test.
+  deploy-preview:
+    if: github.event_name == 'pull_request' && vars.GCP_DEPLOYER != '' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets Google confirm this run comes from this repo, so no key is stored
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER }}
+      - name: Deploy preview and link it on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: |
+          URL=$($FIREBASE hosting:channel:deploy "pr-$PR" --expires 2d --project ${{ vars.VITE_FIREBASE_PROJECT_ID }} --json | jq -r '.result | to_entries[0].value.url')
+          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL"

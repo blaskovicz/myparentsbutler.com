@@ -1,0 +1,29 @@
+{
+  "name": "myparentsbutler",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "emulate": "npm --prefix functions run build && firebase emulators:start --only functions --project demo-myparentsbutler",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "share-image": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --hide-scrollbars --window-size=1200,630 --screenshot=public/share.png scripts/share-image.html"
+  },
+  "dependencies": {
+    "@primeuix/themes": "^2.0.3",
+    "firebase": "^13.5.1",
+    "primevue": "~4.5.5",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5"
+  }
+}
