@@ -27,6 +27,13 @@ export function startAnalytics() {
   document.head.append(script);
 }
 
-export function track(event: 'generate_lead' | 'mail_pickup_interest') {
+type TrackedEvent =
+  | 'generate_lead'
+  | 'mail_pickup_interest'
+  | 'plate_game_to_form'
+  | 'mail_game_finished'
+  | 'mail_game_to_form';
+
+export function track(event: TrackedEvent) {
   gtag('event', event);
 }

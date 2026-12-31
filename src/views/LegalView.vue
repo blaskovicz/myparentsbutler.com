@@ -18,6 +18,7 @@ import ContactEmail from '../components/ContactEmail.vue';
     <p>We help with paperwork, phone calls, scheduling and setting up household services. We don’t provide:</p>
     <ul>
       <li>Medical care, personal care, companionship, supervision or cleaning</li>
+      <li>Rides to appointments, or going along to them</li>
       <li>Legal, medical, tax, insurance or financial advice</li>
       <li>Emergency help. <strong>If someone is in danger, call 911.</strong></li>
     </ul>

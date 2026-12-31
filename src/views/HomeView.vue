@@ -6,13 +6,32 @@ import AccordionHeader from 'primevue/accordionheader';
 import AccordionPanel from 'primevue/accordionpanel';
 import Button from 'primevue/button';
 import ContactForm from '../components/ContactForm.vue';
+import FamilyCard from '../components/FamilyCard.vue';
+import MailGame from '../components/MailGame.vue';
+import PlateGame from '../components/PlateGame.vue';
 import { track } from '../analytics';
 
 const interests = ref<string[]>([]);
 
+const whose = ref('parents’');
+
+function addInterests(picked: string[]) {
+  interests.value = [...new Set([...interests.value, ...picked])];
+}
+
 function wantsMailPickup() {
-  if (!interests.value.includes('Weekly mail pickup')) interests.value.push('Weekly mail pickup');
+  addInterests(['Weekly mail pickup']);
   track('mail_pickup_interest');
+}
+
+function handOff(picked: string[]) {
+  addInterests(picked);
+  track('plate_game_to_form');
+}
+
+function wantsMailHelp() {
+  addInterests(['Mail and paperwork']);
+  track('mail_game_to_form');
 }
 
 const services = [
@@ -32,7 +51,7 @@ const services = [
     icon: 'M6.500 3.500 9.500 4l1.500 4-2 1.800a12 12 0 0 0 5.200 5.200l1.800-2 4 1.500.5 3c0 1.700-1.300 3-3 3A14.500 14.500 0 0 1 3.500 6.500c0-1.700 1.300-3 3-3Z',
   },
   {
-    title: 'Appointments',
+    title: 'Booking appointments',
     text: "We book them, confirm them and gather the forms, so nobody finds out about Tuesday’s visit on Tuesday.",
     icon: 'M6 5h12a2.500 2.500 0 0 1 2.500 2.500V18a2.500 2.500 0 0 1-2.500 2.500H6A2.500 2.500 0 0 1 3.500 18V7.500A2.500 2.500 0 0 1 6 5ZM3.500 10h17M8 3v4M16 3v4M9 15l2 2 4-4',
   },
@@ -51,7 +70,7 @@ const services = [
 const questions = [
   {
     q: 'Do you provide care?',
-    a: "No. We handle paperwork, calls and scheduling. We don’t provide medical care, personal care, cleaning or companionship.",
+    a: "No. We handle paperwork, calls and scheduling. We don’t provide medical care, personal care, cleaning or companionship. We book appointments, but we don’t drive or go along to them.",
   },
   {
     q: "Will you have access to my parent’s money?",
@@ -85,9 +104,15 @@ const questions = [
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Your parents’ <span class="keep">to-do list,</span> off your plate.</h1>
+          <h1 aria-label="Your parents’ to-do list, off your plate.">
+            <span aria-hidden="true">
+              Your <Transition name="swap" mode="out-in"><span :key="whose" class="whose">{{ whose }}</span></Transition><br />
+              to-do list,<br />
+              off your plate.
+            </span>
+          </h1>
           <p class="lead">
-            The mail, the bills, the hold music, the doctors’ appointments. We take care of it for your mom, dad or <span class="keep">in-laws,</span>
+            The mail, the bills, the hold music, booking the doctor. We take care of it for your mom, dad or <span class="keep">in-laws,</span>
             so the mental load stops landing on you.
           </p>
           <p class="actions">
@@ -97,21 +122,18 @@ const questions = [
           <p class="where">Serving Fairfield County, Connecticut. Mostly online, with visits when needed.</p>
         </div>
 
-        <figure class="update">
-          <figcaption>An example weekly update</figcaption>
-          <p class="update-title">This week for Dad</p>
-          <ul>
-            <li class="done">Eye doctor booked, Thursday at 10:30</li>
-            <li class="done">Electric bill set up on autopay</li>
-            <li class="done">Five letters came. Four were junk.</li>
-            <li class="you"><strong>One needs you:</strong> sign the insurance form by Friday</li>
-          </ul>
-        </figure>
+        <FamilyCard @family="whose = $event" />
       </div>
     </section>
 
+    <section class="wrap" aria-labelledby="plate-title">
+      <h2 id="plate-title">What’s on your plate?</h2>
+      <p class="section-lead">Tap whatever you’d love to hand off.</p>
+      <PlateGame @hand-off="handOff" />
+    </section>
+
     <section class="wrap" aria-labelledby="help-title">
-      <h2 id="help-title">What comes off your plate</h2>
+      <h2 id="help-title">How we help</h2>
       <div class="cards">
         <article v-for="service in services" :key="service.title" class="card">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="service.icon" /></svg>
@@ -125,18 +147,17 @@ const questions = [
     <section class="wrap">
       <div class="band">
         <div>
-          <h2>Not sure what that letter means?</h2>
-          <p>Send us a photo. We’ll tell you what it is, whether it matters and what to do next.</p>
+          <h2>Junk, or keep it?</h2>
+          <p>Your parents’ mail is full of tricks. See if you can spot them.</p>
+          <p class="photo-offer">Not sure about a real one? Send us a photo. We’ll tell you what it is, whether it matters and what to do next.</p>
         </div>
-        <div class="note">
-          <h3>An idea we’re working on</h3>
-          <p>
-            A weekly mail run: we’d pick up your parent’s important mail, scan it and text you what needs attention.
-            Would you use it?
-          </p>
-          <RouterLink :to="{ hash: '#contact' }" @click="wantsMailPickup">Tell us you’re interested</RouterLink>
-        </div>
+        <MailGame @finished="track('mail_game_finished')" @wants-help="wantsMailHelp" />
       </div>
+      <p class="promise">
+        <strong>An idea we’re working on:</strong> a weekly mail run, where we’d pick up your parent’s important mail, scan
+        it and text you what needs attention.
+        <RouterLink :to="{ hash: '#contact' }" @click="wantsMailPickup">Tell us you’re interested</RouterLink>
+      </p>
     </section>
 
     <section id="how" class="wrap" aria-labelledby="how-title">
@@ -164,7 +185,7 @@ const questions = [
         <article class="rate">
           <h3>A little help</h3>
           <p class="price">$250 <span>a month</span></p>
-          <p>5 hours. Good for keeping up with bills, calls and appointments.</p>
+          <p>5 hours. Good for keeping up with bills, calls and scheduling.</p>
         </article>
         <article class="rate">
           <h3>Steady help</h3>
