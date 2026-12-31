@@ -66,8 +66,7 @@ import ContactEmail from '../components/ContactEmail.vue';
       </li>
       <li>
         <strong>Visit statistics.</strong> Google Analytics uses cookies to tell us things like how many people visit, what
-        kind of device they use, roughly where they are and which site sent them here. It also counts when a form is sent, but
-        not what’s in it.
+        kind of device they use, roughly where they are and which site sent them here. It also counts when a form is sent or a game is finished, but not what you type.
       </li>
       <li>
         <strong>Spam protection.</strong> When you start filling in the form, Google reCAPTCHA looks at signals from your
@@ -80,7 +79,7 @@ import ContactEmail from '../components/ContactEmail.vue';
     <ul>
       <li>
         <strong>Companies that run the site for us:</strong> Google (hosting, form handling, analytics and spam protection),
-        Resend (delivers the form to our inbox) and our email provider.
+        Resend and Cloudflare (which deliver the form to our inbox) and our email provider.
       </li>
       <li><strong>Authorities,</strong> if the law requires it.</li>
     </ul>

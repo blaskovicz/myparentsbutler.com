@@ -70,7 +70,7 @@ function again() {
     <div v-else class="score" aria-live="polite">
       <p class="tally">{{ score }} of {{ letters.length }}</p>
       <p>{{ score === letters.length ? 'You’re good at this.' : 'They make it tricky on purpose.' }} Now picture doing it every week, for two houses.</p>
-      <Button as="router-link" :to="{ hash: '#contact' }" class="cta" rounded label="You take the mail" @click="emit('wantsHelp')" />
+      <Button as="router-link" :to="{ hash: '#contact' }" class="cta" rounded label="Help me with the mail" @click="emit('wantsHelp')" />
       <button type="button" class="again" @click="again">Play again</button>
     </div>
   </div>

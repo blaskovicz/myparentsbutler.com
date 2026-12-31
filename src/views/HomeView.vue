@@ -37,7 +37,7 @@ function wantsMailHelp() {
 const services = [
   {
     title: 'Mail and paperwork',
-    text: 'We help sort through the pile, figure out what matters and deal with it. The junk goes in the recycling.',
+    text: 'Send photos as mail comes in, or we’ll sort the big pile together on a visit. We tell you what matters and help you deal with it.',
     icon: 'M5.500 5.500h13A2.500 2.500 0 0 1 21 8v8a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 16V8a2.500 2.500 0 0 1 2.500-2.500ZM4 7.500l8 6 8-6',
   },
   {
@@ -62,7 +62,7 @@ const services = [
   },
   {
     title: 'Groceries and deliveries',
-    text: 'We help your parent set up their own account and first order, and stay on the phone until it feels easy.',
+    text: 'We help your parent set up their own account and walk them through the first order.',
     icon: 'M3 4h2.500l2.200 10.500h10.100L20 7.500H6.200M9.500 19.500a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM18 19.500a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
   },
 ];
@@ -86,7 +86,7 @@ const questions = [
   },
   {
     q: 'What does my parent need to agree to?',
-    a: "We ask for written permission before we look at mail or make calls for someone. Doctors, insurers and utilities often have their own forms too, and we’ll help with those.",
+    a: "We ask for written permission before we look at mail or make calls for someone. Doctors, insurers and utilities often have their own forms too, and we’ll help with those. Some will want your parent on the line the first time we call.",
   },
   {
     q: 'What if my parent has some memory trouble?',
@@ -149,7 +149,7 @@ const questions = [
         <div>
           <h2>Junk, or keep it?</h2>
           <p>Your parents’ mail is full of tricks. See if you can spot them.</p>
-          <p class="photo-offer">Not sure about a real one? Send us a photo. We’ll tell you what it is, whether it matters and what to do next.</p>
+          <p class="photo-offer">Once we’re working together, send us a photo of any letter. We’ll tell you what it is, whether it matters and what to do next.</p>
         </div>
         <MailGame @finished="track('mail_game_finished')" @wants-help="wantsMailHelp" />
       </div>
@@ -180,7 +180,7 @@ const questions = [
 
     <section id="rates" class="wrap" aria-labelledby="rates-title">
       <h2 id="rates-title">Introductory rates</h2>
-      <p class="section-lead">Month to month. Pick the hours that fit and change them when life does.</p>
+      <p class="section-lead">Month to month, on weekdays. Weekends are extra. Change your hours when life does.</p>
       <div class="rates">
         <article class="rate">
           <h3>A little help</h3>
@@ -219,7 +219,7 @@ const questions = [
           </li>
           <li>
             <h3>You always know what’s going on</h3>
-            <p>You get a short update every week, from the same person every time. No call center.</p>
+            <p>You get a short update every week, from someone who knows your family. No call center.</p>
           </li>
         </ul>
       </div>

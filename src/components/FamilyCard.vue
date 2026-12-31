@@ -10,10 +10,10 @@ const families = [
     tasks: [
       ['Book the eye doctor', 'We booked the eye doctor for Thursday'],
       ['Stop missing the electric bill', 'We walked Dad through autopay'],
-      ['Open that pile of mail', 'We tossed the junk and kept one letter'],
+      ['Open that pile of mail', 'We checked the photos. One letter matters.'],
     ],
-    needsYou: 'sign the insurance form by Friday',
-    thenWe: ['You signed it.', 'We sent it in.'],
+    needsYou: 'get Dad to sign the insurance form',
+    thenWe: ['Dad signed it.', 'We sent it in.'],
   },
   {
     tab: 'Mom',
@@ -23,8 +23,8 @@ const families = [
       ['Call the cable company (ugh)', 'We sat on hold with the cable company'],
       ['Figure out grocery delivery', 'We walked Mom through her first order'],
     ],
-    needsYou: 'pick which oil company you like',
-    thenWe: ['You picked one.', 'We booked the delivery.'],
+    needsYou: 'pick an oil company with Mom',
+    thenWe: ['Mom signed up.', 'We booked the delivery.'],
   },
   {
     tab: 'The in-laws',
