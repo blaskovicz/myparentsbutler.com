@@ -77,6 +77,7 @@ export function renderContactHtml(m: ContactMessage, subject: string): string {
             <h1 style="margin:0 0 22px;color:#15362c;font-family:${SERIF};font-size:30px;line-height:1.2;">${name}</h1>
             ${message}
             <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:26px 0 0;border-bottom:1px solid #e8dec6;">${details}</table>
+            <p style="margin:22px 0 0;color:#26302b;font-size:16px;">You can reply to this email to contact them.</p>
           </td>
         </tr>
         <tr>
