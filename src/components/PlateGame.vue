@@ -8,12 +8,14 @@ import type { INTERESTS } from '../../functions/src/contact';
 type Interest = (typeof INTERESTS)[number];
 
 const worries: { label: string; interest: Interest }[] = [
-  { label: 'The pile of mail', interest: 'Mail and paperwork' },
-  { label: 'Bills', interest: 'Bills' },
+  // In this order the short rows land at the top and bottom, where the plate is narrow.
   { label: 'Being on hold', interest: 'Phone calls' },
   { label: 'Booking the doctor', interest: 'Appointments' },
-  { label: 'The oil company', interest: 'Oil, utilities and internet' },
+  { label: 'Bills', interest: 'Bills' },
+  { label: 'Booking the house cleaner', interest: 'Appointments' },
+  { label: 'The pile of mail', interest: 'Mail and paperwork' },
   { label: 'Groceries', interest: 'Grocery delivery' },
+  { label: 'The oil company', interest: 'Oil, utilities and internet' },
   { label: 'That other thing', interest: 'Other' },
 ];
 
