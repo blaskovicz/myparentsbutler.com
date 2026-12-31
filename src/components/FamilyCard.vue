@@ -9,7 +9,7 @@ const families = [
     headline: 'dad’s',
     tasks: [
       ['Book the eye doctor', 'We booked the eye doctor for Thursday'],
-      ['Stop missing the electric bill', 'We got the electric bill on autopay'],
+      ['Stop missing the electric bill', 'We walked Dad through autopay'],
       ['Open that pile of mail', 'We tossed the junk and kept one letter'],
     ],
     needsYou: 'sign the insurance form by Friday',
@@ -21,7 +21,7 @@ const families = [
     tasks: [
       ['Find a cheaper oil company', 'We got three oil quotes to compare'],
       ['Call the cable company (ugh)', 'We sat on hold with the cable company'],
-      ['Figure out grocery delivery', 'We set up Tuesday grocery delivery'],
+      ['Figure out grocery delivery', 'We walked Mom through her first order'],
     ],
     needsYou: 'pick which oil company you like',
     thenWe: ['You picked one.', 'We booked the delivery.'],

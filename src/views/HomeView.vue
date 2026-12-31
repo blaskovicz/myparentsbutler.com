@@ -62,7 +62,7 @@ const services = [
   },
   {
     title: 'Groceries and deliveries',
-    text: 'We set up grocery delivery and other regular orders on your parent’s own account, then show them how it works.',
+    text: 'We help your parent set up their own account and first order, and stay on the phone until it feels easy.',
     icon: 'M3 4h2.500l2.200 10.500h10.100L20 7.500H6.200M9.500 19.500a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM18 19.500a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
   },
 ];
@@ -82,7 +82,7 @@ const questions = [
   },
   {
     q: 'Do you need passwords?',
-    a: "No, please don’t send us any. When something needs a login, your parent or someone in the family signs in.",
+    a: "No, please don’t send us any. When something needs a login, your parent or someone in the family signs in while we walk them through it.",
   },
   {
     q: 'What does my parent need to agree to?',
