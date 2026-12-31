@@ -30,12 +30,12 @@ const families = [
     tab: 'The in-laws',
     headline: 'in-laws’',
     tasks: [
-      ['Ask about that phone bill', 'We got the phone bill fixed'],
-      ['Sort out two checkups', 'We booked both checkups for one day'],
-      ['Find the insurance card', 'We got a new insurance card sent'],
+      ['Stop the magazines nobody reads', 'We canceled four old magazines'],
+      ['Get propane before the storm', 'We booked propane for Tuesday'],
+      ['Move the heart doctor. Again.', 'We moved the heart doctor to March 3'],
     ],
-    needsYou: 'who’s driving them on the 14th?',
-    thenWe: ['Uncle Mike’s driving.', 'We sent the details.'],
+    needsYou: 'find them a ride on March 3',
+    thenWe: ['Uncle Mike’s on it.', 'We sent the address.'],
   },
 ];
 
