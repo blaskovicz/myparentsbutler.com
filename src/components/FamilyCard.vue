@@ -8,19 +8,19 @@ const families = [
     tab: 'Dad',
     headline: 'dad’s',
     tasks: [
-      ['Book the eye doctor', 'We booked the eye doctor for Thursday'],
+      ['Book Dad’s yearly eye exam', 'We got him in with his eye doctor Thursday'],
       ['Stop missing the electric bill', 'We walked Dad through autopay'],
-      ['Open that pile of mail', 'We checked the photos. One letter matters.'],
+      ['Go through that pile of mail', 'Mostly junk, plus one form for Dad to sign'],
     ],
-    needsYou: 'get Dad to sign the insurance form',
-    thenWe: ['Dad signed it.', 'We made sure they got it.'],
+    needsYou: 'get Dad to sign the form',
+    thenWe: ['Dad signed it.', 'We confirmed it arrived.'],
   },
   {
     tab: 'Mom',
     headline: 'mom’s',
     tasks: [
       ['Find a cheaper oil company', 'We got three oil quotes to compare'],
-      ['Call the cable company (ugh)', 'We sat on hold with the cable company'],
+      ['Call the cable company (ugh)', 'We sat on hold. Her TV gets fixed Friday.'],
       ['Figure out grocery delivery', 'We walked Mom through her first order'],
     ],
     needsYou: 'pick an oil company with Mom',
@@ -30,12 +30,12 @@ const families = [
     tab: 'The in-laws',
     headline: 'in-laws’',
     tasks: [
-      ['Stop the magazines nobody reads', 'We canceled four old magazines'],
-      ['Get propane before the storm', 'We booked propane for Tuesday'],
-      ['Move the heart doctor. Again.', 'We moved the heart doctor to March 3'],
+      ['Stop all those catalogs', 'We called and canceled six catalogs'],
+      ['Book both of their dental checkups', 'We booked their usual dentist for March 3'],
+      ['Get the furnace checked', 'We booked the furnace guy for Tuesday'],
     ],
-    needsYou: 'find them a ride on March 3',
-    thenWe: ['Uncle Mike’s on it.', 'We sent the address.'],
+    needsYou: 'make sure they’re home Tuesday',
+    thenWe: ['They’ll be home.', 'We confirmed the time.'],
   },
 ];
 

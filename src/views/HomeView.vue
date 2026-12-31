@@ -85,6 +85,10 @@ const questions = [
     a: "No, please don’t send us any. When something needs a login, your parent or someone in the family signs in while we walk them through it.",
   },
   {
+    q: 'What if a doctor’s office asks for insurance?',
+    a: "Offices your parent already goes to usually have it on file. A new office will ask, so we’ll set up the call and your parent or someone in the family can give them the details directly.",
+  },
+  {
     q: 'What does my parent need to agree to?',
     a: "We ask for written permission before we look at mail or make calls for someone. Doctors, insurers and utilities often have their own forms too, and we’ll help with those. Some will want your parent on the line the first time we call.",
   },
