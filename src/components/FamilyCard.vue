@@ -40,10 +40,10 @@ const families = [
 ];
 
 // How long each part lasts, in milliseconds.
-const BEFORE_FIRST_CHECK = 1800;
-const BETWEEN_CHECKS = 1500;
-const YOUR_TURN = 3500;
-const READING_TIME = 5000;
+const BEFORE_FIRST_CHECK = 4000;
+const BETWEEN_CHECKS = 3000;
+const YOUR_TURN = 5000;
+const READING_TIME = 7000;
 
 const emit = defineEmits<{ family: [headline: string] }>();
 
