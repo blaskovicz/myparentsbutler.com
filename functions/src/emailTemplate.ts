@@ -1,6 +1,6 @@
-import type { ContactMessage } from './contact';
+import { CONFIRMATION, CONFIRMATION_HEADLINE, type ContactMessage } from './contact';
 
-/** The branded email for contact form messages. Tables and inline styles, because email apps need them. */
+/** The branded emails the contact form sends. Tables and inline styles, because email apps need them. */
 
 const SERIF = "'Iowan Old Style',Palatino,'Palatino Linotype',Georgia,serif";
 const SANS = "'Avenir Next',Avenir,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
@@ -29,6 +29,44 @@ const row = (label: string, value: string): string => `
     <td style="padding:12px 0;border-top:1px solid #e8dec6;color:#26302b;font-size:16px;font-weight:600;">${value}</td>
   </tr>`;
 
+const SITE_LINK = '<a href="https://myparentsbutler.com" style="color:#1f4a3d;">myparentsbutler.com</a>';
+
+/** The header, card and footer every email shares. `body` and `footer` must already be safe HTML. */
+function layout(subject: string, body: string, footer: string): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3ead5;font-family:${SANS};">
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f3ead5;padding:32px 14px;">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:580px;background:#fffdf8;border-radius:20px;overflow:hidden;">
+        <tr>
+          <td style="padding:34px 30px 30px;background-color:#1f4a3d;background-image:linear-gradient(#2b6151,#1f4a3d);text-align:center;">
+            ${BOW_TIE}
+            <a href="https://myparentsbutler.com" style="color:#ffffff;font-family:${SERIF};font-size:26px;font-weight:700;text-decoration:none;">My Parents&rsquo; Butler</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:34px 32px 36px;">
+            ${body}
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:18px 30px;background:#efe5cf;color:#55615a;font-size:14px;line-height:1.5;text-align:center;">
+            ${footer}
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
 export function renderContactHtml(m: ContactMessage, subject: string): string {
   const name = escapeHtml(m.name);
   const email = escapeHtml(m.email);
@@ -54,40 +92,24 @@ export function renderContactHtml(m: ContactMessage, subject: string): string {
     ? `<div style="padding:20px 22px;border-left:4px solid #e3b04b;border-radius:0 12px 12px 0;background:#fbf4e4;color:#26302b;font-size:17px;line-height:1.6;">${escapeHtml(m.message).replace(/\r?\n/g, '<br>')}</div>`
     : `<p style="margin:0;color:#55615a;font-size:16px;font-style:italic;">They didn't leave a message.</p>`;
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(subject)}</title>
-</head>
-<body style="margin:0;padding:0;background:#f3ead5;font-family:${SANS};">
-  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f3ead5;padding:32px 14px;">
-    <tr><td align="center">
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:580px;background:#fffdf8;border-radius:20px;overflow:hidden;">
-        <tr>
-          <td style="padding:34px 30px 30px;background-color:#1f4a3d;background-image:linear-gradient(#2b6151,#1f4a3d);text-align:center;">
-            ${BOW_TIE}
-            <a href="https://myparentsbutler.com" style="color:#ffffff;font-family:${SERIF};font-size:26px;font-weight:700;text-decoration:none;">My Parents&rsquo; Butler</a>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:34px 32px 36px;">
-            <p style="margin:0 0 4px;color:#55615a;font-size:16px;">New message from</p>
+  return layout(
+    subject,
+    `<p style="margin:0 0 4px;color:#55615a;font-size:16px;">New message from</p>
             <h1 style="margin:0 0 22px;color:#15362c;font-family:${SERIF};font-size:30px;line-height:1.2;">${name}</h1>
             ${message}
             <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:26px 0 0;border-bottom:1px solid #e8dec6;">${details}</table>
-            <p style="margin:22px 0 0;color:#26302b;font-size:16px;">You can reply to this email to contact them.</p>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:18px 30px;background:#efe5cf;color:#55615a;font-size:14px;line-height:1.5;text-align:center;">
-            Sent from the contact form at <a href="https://myparentsbutler.com" style="color:#1f4a3d;">myparentsbutler.com</a>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+            <p style="margin:22px 0 0;color:#26302b;font-size:16px;">You can reply to this email to contact them.</p>`,
+    `Sent from the contact form at ${SITE_LINK}`
+  );
+}
+
+/** What the visitor gets. It takes nothing they typed, so nobody can use the form to send their own words to a stranger. */
+export function renderConfirmationHtml(subject: string): string {
+  const paragraph = (html: string) => `<p style="margin:0 0 18px;color:#26302b;font-size:17px;line-height:1.6;">${html}</p>`;
+  return layout(
+    subject,
+    `<h1 style="margin:0 0 18px;color:#15362c;font-family:${SERIF};font-size:30px;line-height:1.2;">${escapeHtml(CONFIRMATION_HEADLINE)}</h1>
+            ${CONFIRMATION.map((line) => paragraph(escapeHtml(line))).join('')}`,
+    `You got this because someone used this address on the contact form at ${SITE_LINK}. If that wasn&rsquo;t you, you can ignore it.`
+  );
 }

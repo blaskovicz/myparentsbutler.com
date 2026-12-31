@@ -61,7 +61,7 @@ import ContactEmail from '../components/ContactEmail.vue';
     <ul>
       <li>
         <strong>What you send in the contact form.</strong> Your name, email, phone number if you give one, who needs help,
-        what you’re interested in and your message. We use it to reply to you. Please leave out account numbers, Social
+        what you’re interested in and your message. We use it to confirm we got it and to reply to you. Please leave out account numbers, Social
         Security numbers and medical details.
       </li>
       <li>
@@ -79,7 +79,7 @@ import ContactEmail from '../components/ContactEmail.vue';
     <ul>
       <li>
         <strong>Companies that run the site for us:</strong> Google (hosting, form handling, analytics and spam protection),
-        Resend and Cloudflare (which deliver the form to our inbox) and our email provider.
+        Resend and Cloudflare (which deliver the website’s emails) and our email provider.
       </li>
       <li><strong>Authorities,</strong> if the law requires it.</li>
     </ul>

@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { formatEmail, parseContact } from '../functions/src/contact';
+import { deliver, type Email } from '../functions/src/deliver';
 import { renderContactHtml } from '../functions/src/emailTemplate';
 
 const good = {
@@ -78,5 +79,49 @@ describe('renderContactHtml', () => {
 
   it('leaves out rows with nothing in them', () => {
     expect(render({ helpFor: '', interests: [] })).not.toMatch(/Phone|Needs a hand|Wants help with/);
+  });
+});
+
+describe('deliver', () => {
+  const run = async (send: (email: Email) => Promise<void>, change: object = {}, fromStaging = false) => {
+    const result = parseContact({ ...good, ...change });
+    if (result.kind !== 'ok') throw new Error('expected ok');
+    await deliver(result.message, { ourInbox: 'us@example.com', fromStaging, send });
+  };
+
+  it('emails us first, then confirms to the visitor', async () => {
+    const sent: Email[] = [];
+    await run(async (email) => void sent.push(email));
+    expect(sent.map((email) => [email.to, email.replyTo, email.subject])).toEqual([
+      ['us@example.com', 'test@example.com', 'New message from Test Person'],
+      ['test@example.com', 'hello@myparentsbutler.com', 'We got your message'],
+    ]);
+  });
+
+  it('never repeats what the visitor typed in the confirmation', async () => {
+    const sent: Email[] = [];
+    await run(async (email) => void sent.push(email), { name: 'Buy pills', message: 'at spam.example', phone: '555-0199' });
+    expect(JSON.stringify(sent[1])).not.toMatch(/Buy pills|spam\.example|555-0199/);
+  });
+
+  it('marks staging confirmations', async () => {
+    const sent: Email[] = [];
+    await run(async (email) => void sent.push(email), {}, true);
+    expect(sent[1]!.subject).toBe('[staging] We got your message');
+  });
+
+  it('still succeeds when only the confirmation fails', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const send = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('test@example.com bounced'));
+    await expect(run(send)).resolves.toBeUndefined();
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(JSON.stringify(log.mock.calls)).not.toContain('test@example.com');
+    log.mockRestore();
+  });
+
+  it('fails, and confirms nothing, when our copy does not send', async () => {
+    const send = vi.fn().mockRejectedValue(new Error('down'));
+    await expect(run(send)).rejects.toThrow('down');
+    expect(send).toHaveBeenCalledTimes(1);
   });
 });
