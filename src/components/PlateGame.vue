@@ -12,7 +12,7 @@ const worries: { label: string; interest: Interest }[] = [
   { label: 'Being on hold', interest: 'Phone calls' },
   { label: 'Booking the doctor', interest: 'Appointments' },
   { label: 'Bills', interest: 'Bills' },
-  { label: 'Rescheduling the cleaners', interest: 'Appointments' },
+  { label: 'Booking the cleaners', interest: 'Appointments' },
   { label: 'The pile of mail', interest: 'Mail and paperwork' },
   { label: 'Groceries', interest: 'Grocery delivery' },
   { label: 'The oil company', interest: 'Oil, utilities and internet' },
