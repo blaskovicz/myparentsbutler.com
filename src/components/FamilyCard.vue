@@ -35,7 +35,7 @@ const families = [
       ['Find the insurance card', 'We got a new insurance card sent'],
     ],
     needsYou: 'who’s driving them on the 14th?',
-    thenWe: ['Your brother’s driving.', 'We sent him the details.'],
+    thenWe: ['Uncle Mike’s driving.', 'We sent the details.'],
   },
 ];
 
