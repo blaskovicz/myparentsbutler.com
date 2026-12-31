@@ -8,9 +8,9 @@ const families = [
     tab: 'Dad',
     headline: 'dad’s',
     tasks: [
-      ['Book the eye doctor', 'Eye doctor booked, Thursday at 10:30'],
-      ['Stop missing the electric bill', 'Electric bill set up on autopay'],
-      ['Open that pile of mail', 'Five letters came. Four were junk.'],
+      ['Book the eye doctor', 'We booked the eye doctor for Thursday'],
+      ['Stop missing the electric bill', 'We got the electric bill on autopay'],
+      ['Open that pile of mail', 'We tossed the junk and kept one letter'],
     ],
     needsYou: 'sign the insurance form by Friday',
   },
@@ -18,9 +18,9 @@ const families = [
     tab: 'Mom',
     headline: 'mom’s',
     tasks: [
-      ['Find a cheaper oil company', 'Three oil quotes in, prices compared'],
-      ['Call the cable company (ugh)', 'Cable fixed. We did the holding.'],
-      ['Figure out grocery delivery', 'Groceries now come on Tuesdays'],
+      ['Find a cheaper oil company', 'We got three oil quotes to compare'],
+      ['Call the cable company (ugh)', 'We sat on hold with the cable company'],
+      ['Figure out grocery delivery', 'We set up Tuesday grocery delivery'],
     ],
     needsYou: 'pick which oil company you like',
   },
@@ -28,9 +28,9 @@ const families = [
     tab: 'The in-laws',
     headline: 'in-laws’',
     tasks: [
-      ['Ask about that phone bill', 'Wrong phone charge, disputed'],
-      ['Sort out two checkups', 'Both checkups on the same day'],
-      ['Find the insurance card', 'Card found, copies saved'],
+      ['Ask about that phone bill', 'We disputed the wrong phone charge'],
+      ['Sort out two checkups', 'We booked both checkups for one day'],
+      ['Find the insurance card', 'We got a new insurance card sent'],
     ],
     needsYou: 'who’s driving them on the 14th?',
   },
@@ -42,6 +42,11 @@ const current = ref(0);
 const ticked = ref(0);
 const family = computed(() => families[current.value]!);
 const finished = computed(() => ticked.value > family.value.tasks.length);
+
+const status = computed(() => {
+  if (finished.value) return `We did ${family.value.tasks.length}. You do 1.`;
+  return ticked.value === 0 ? 'Leave it with us.' : 'Your butler’s on it…';
+});
 
 const card = useTemplateRef<HTMLElement>('card');
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -97,19 +102,23 @@ onBeforeUnmount(() => {
 
 <template>
   <figure ref="card" class="update">
-    <figcaption>An example weekly update</figcaption>
+    <figcaption>An example week</figcaption>
     <div class="tabs" role="group" aria-label="See an example for">
       <button v-for="(item, index) in families" :key="item.tab" type="button" :aria-pressed="index === current" @click="choose(index)">
         {{ item.tab }}
       </button>
     </div>
+    <p class="butler">
+      <img src="/favicon.svg" alt="" width="34" height="34" :class="{ busy: ticked > 0 && !finished }" />
+      <Transition name="swap" mode="out-in"><span :key="status">{{ status }}</span></Transition>
+    </p>
     <ul :key="current">
       <li v-for="([todo, done], index) in family.tasks" :key="todo" :class="{ done: index < ticked }">
         <Transition name="swap" mode="out-in">
           <span :key="index < ticked ? 'done' : 'todo'">{{ index < ticked ? done : todo }}</span>
         </Transition>
       </li>
-      <li class="you" :class="{ shown: finished }"><strong>One needs you:</strong> {{ family.needsYou }}</li>
+      <li class="you" :class="{ shown: finished }"><strong>For you:</strong> {{ family.needsYou }}</li>
     </ul>
   </figure>
 </template>

@@ -32,7 +32,7 @@ import ContactEmail from '../components/ContactEmail.vue';
 
     <h2>4. Information on this site</h2>
     <p>
-      The weekly update shown on our home page is an example, not a real client. Rates are introductory and can change.
+      The example weeks shown on our home page are made up, not real clients. Rates are introductory and can change.
       Sending us a message doesn’t make you a client or commit either of us to anything.
     </p>
 
