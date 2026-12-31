@@ -39,20 +39,32 @@ const families = [
   },
 ];
 
-// How long each part lasts, in milliseconds.
-const BEFORE_FIRST_CHECK = 4000;
-const BETWEEN_CHECKS = 3000;
-const YOUR_TURN = 5000;
-const READING_TIME = 7000;
+// How long each part stays up, in milliseconds. The countdown bar shows it running out.
+const TO_DO_LIST = 8000;
+const EACH_CHECK = 6000;
+const YOUR_TURN = 10000;
+const ALL_DONE = 14000;
 
 const emit = defineEmits<{ family: [headline: string] }>();
 
 const current = ref(0);
 const ticked = ref(0);
+const playing = ref(false);
+const autoAdvance = ref(true);
+const hovering = ref(false);
+const pausedByHand = ref(false);
+
 const family = computed(() => families[current.value]!);
 // Our tasks come first, then the one that needs you, then we finish that one too.
 const yourTurn = computed(() => ticked.value > family.value.tasks.length);
 const allDone = computed(() => ticked.value > family.value.tasks.length + 1);
+const paused = computed(() => hovering.value || pausedByHand.value);
+
+const wait = computed(() => {
+  if (allDone.value) return ALL_DONE;
+  if (yourTurn.value) return YOUR_TURN;
+  return ticked.value === 0 ? TO_DO_LIST : EACH_CHECK;
+});
 
 const status = computed(() => {
   if (allDone.value) return 'All done this week.';
@@ -61,37 +73,39 @@ const status = computed(() => {
 });
 
 const card = useTemplateRef<HTMLElement>('card');
-let timer: ReturnType<typeof setTimeout> | undefined;
 let observer: IntersectionObserver | undefined;
+const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function play(index: number, keepGoing: boolean) {
-  clearTimeout(timer);
+function show(index: number) {
   current.value = index;
-  ticked.value = 0;
   emit('family', families[index]!.headline);
+  ticked.value = motionOff() ? 99 : 0;
+  playing.value = !motionOff();
+}
 
-  const step = () => {
-    ticked.value += 1;
-    if (!yourTurn.value) timer = setTimeout(step, BETWEEN_CHECKS);
-    else if (!allDone.value) timer = setTimeout(step, YOUR_TURN);
-    else if (keepGoing && index < families.length - 1) timer = setTimeout(() => play(index + 1, true), READING_TIME);
-  };
-  timer = setTimeout(step, BEFORE_FIRST_CHECK);
+/** Runs when the countdown bar empties. The bar is the only timer, so pausing it pauses everything. */
+function next() {
+  if (!allDone.value) ticked.value += 1;
+  else if (autoAdvance.value && current.value < families.length - 1) show(current.value + 1);
+  else playing.value = false;
+  if (allDone.value && !(autoAdvance.value && current.value < families.length - 1)) playing.value = false;
 }
 
 function choose(index: number) {
   observer?.disconnect();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    current.value = index;
-    ticked.value = 99;
-    emit('family', families[index]!.headline);
-  } else {
-    play(index, false);
-  }
+  autoAdvance.value = false;
+  pausedByHand.value = false;
+  // The mouse is already on the card, so let it play until they leave and come back.
+  hovering.value = false;
+  show(index);
 }
 
+const onEnter = (event: PointerEvent) => {
+  if (event.pointerType === 'mouse') hovering.value = true;
+};
+
 onMounted(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (motionOff()) {
     ticked.value = 99;
     return;
   }
@@ -100,21 +114,18 @@ onMounted(() => {
     ([entry]) => {
       if (!entry?.isIntersecting) return;
       observer?.disconnect();
-      play(0, true);
+      show(0);
     },
     { threshold: 0.4 }
   );
   if (card.value) observer.observe(card.value);
 });
 
-onBeforeUnmount(() => {
-  clearTimeout(timer);
-  observer?.disconnect();
-});
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <template>
-  <figure ref="card" class="update">
+  <figure ref="card" class="update" :class="{ paused }" @pointerenter="onEnter" @pointerleave="hovering = false">
     <figcaption>An example week</figcaption>
     <div class="tabs" role="group" aria-label="See an example for">
       <button v-for="(item, index) in families" :key="item.tab" type="button" :aria-pressed="index === current" @click="choose(index)">
@@ -138,5 +149,13 @@ onBeforeUnmount(() => {
         </Transition>
       </li>
     </ul>
+    <div class="countdown" :class="{ idle: !playing }">
+      <div class="track" aria-hidden="true">
+        <div v-if="playing" :key="`${current}-${ticked}`" class="bar" :style="{ animationDuration: `${wait}ms` }" @animationend="next"></div>
+      </div>
+      <button type="button" :disabled="!playing" :aria-label="pausedByHand ? 'Play the example' : 'Pause the example'" @click="pausedByHand = !pausedByHand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paused ? 'M8 5.500v13l11-6.500z' : 'M8 5.500v13M16 5.500v13'" /></svg>
+      </button>
+    </div>
   </figure>
 </template>
