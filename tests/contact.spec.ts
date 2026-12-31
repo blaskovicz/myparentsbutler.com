@@ -94,7 +94,7 @@ describe('deliver', () => {
     await run(async (email) => void sent.push(email));
     expect(sent.map((email) => [email.to, email.replyTo, email.subject])).toEqual([
       ['us@example.com', 'test@example.com', 'New message from Test Person'],
-      ['test@example.com', 'hello@myparentsbutler.com', 'We received your request'],
+      ['test@example.com', 'hello@myparentsbutler.com', 'We got your message'],
     ]);
   });
 
@@ -107,7 +107,7 @@ describe('deliver', () => {
   it('marks staging confirmations', async () => {
     const sent: Email[] = [];
     await run(async (email) => void sent.push(email), {}, true);
-    expect(sent[1]!.subject).toBe('[staging] We received your request');
+    expect(sent[1]!.subject).toBe('[staging] We got your message');
   });
 
   it('still succeeds when only the confirmation fails', async () => {
