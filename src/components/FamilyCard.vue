@@ -36,6 +36,11 @@ const families = [
   },
 ];
 
+// How long each part lasts, in milliseconds.
+const BEFORE_FIRST_CHECK = 1800;
+const BETWEEN_CHECKS = 1500;
+const READING_TIME = 6000;
+
 const emit = defineEmits<{ family: [headline: string] }>();
 
 const current = ref(0);
@@ -60,10 +65,10 @@ function play(index: number, keepGoing: boolean) {
 
   const step = () => {
     ticked.value += 1;
-    if (!finished.value) timer = setTimeout(step, 850);
-    else if (keepGoing && index < families.length - 1) timer = setTimeout(() => play(index + 1, true), 3400);
+    if (!finished.value) timer = setTimeout(step, BETWEEN_CHECKS);
+    else if (keepGoing && index < families.length - 1) timer = setTimeout(() => play(index + 1, true), READING_TIME);
   };
-  timer = setTimeout(step, 900);
+  timer = setTimeout(step, BEFORE_FIRST_CHECK);
 }
 
 function choose(index: number) {
