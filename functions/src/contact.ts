@@ -74,7 +74,7 @@ export function formatEmail(m: ContactMessage, fromStaging: boolean): { subject:
       '',
       m.message || '(no message)',
       '',
-      'Reply to this email to answer them directly.',
+      'You can reply to this email to contact them.',
     ].join('\n'),
   };
 }

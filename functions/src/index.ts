@@ -5,6 +5,7 @@ import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import { Resend } from 'resend';
 import { formatEmail, parseContact } from './contact';
+import { renderContactHtml } from './emailTemplate';
 
 setGlobalOptions({ region: 'us-east1' });
 
@@ -29,10 +30,13 @@ export const sendContactMessage = onCall(
     const origin = request.rawRequest.headers.origin ?? '';
     const { subject, text } = formatEmail(parsed.message, !PRODUCTION_ORIGINS.includes(origin));
 
+    const html = renderContactHtml(parsed.message, subject);
+
     if (IS_EMULATOR) {
       const dir = path.join(__dirname, '../../email-previews');
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, `${Date.now()}.txt`), `Subject: ${subject}\nReply-To: ${parsed.message.email}\n\n${text}\n`);
+      fs.writeFileSync(path.join(dir, `${Date.now()}.html`), html);
       return { ok: true };
     }
 
@@ -43,6 +47,7 @@ export const sendContactMessage = onCall(
       replyTo: parsed.message.email,
       subject,
       text,
+      html,
     });
     if (error) {
       // Leave the visitor's details out of the logs.
