@@ -13,7 +13,7 @@ const families = [
       ['Open that pile of mail', 'We checked the photos. One letter matters.'],
     ],
     needsYou: 'get Dad to sign the insurance form',
-    thenWe: ['Dad signed it.', 'We sent it in.'],
+    thenWe: ['Dad signed it.', 'We made sure they got it.'],
   },
   {
     tab: 'Mom',
