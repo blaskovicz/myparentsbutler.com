@@ -18,6 +18,7 @@ import ContactEmail from '../components/ContactEmail.vue';
     <p>We help with paperwork, phone calls, scheduling and setting up household services. We don’t provide:</p>
     <ul>
       <li>Medical care, personal care, companionship, supervision or cleaning</li>
+      <li>Rides to appointments, or going along to them</li>
       <li>Legal, medical, tax, insurance or financial advice</li>
       <li>Emergency help. <strong>If someone is in danger, call 911.</strong></li>
     </ul>
@@ -31,7 +32,7 @@ import ContactEmail from '../components/ContactEmail.vue';
 
     <h2>4. Information on this site</h2>
     <p>
-      The weekly update shown on our home page is an example, not a real client. Rates are introductory and can change.
+      The example weeks shown on our home page are made up, not real clients. Rates are introductory and can change.
       Sending us a message doesn’t make you a client or commit either of us to anything.
     </p>
 
@@ -65,8 +66,7 @@ import ContactEmail from '../components/ContactEmail.vue';
       </li>
       <li>
         <strong>Visit statistics.</strong> Google Analytics uses cookies to tell us things like how many people visit, what
-        kind of device they use, roughly where they are and which site sent them here. It also counts when a form is sent, but
-        not what’s in it.
+        kind of device they use, roughly where they are and which site sent them here. It also counts when a form is sent or a game is finished, but not what you type.
       </li>
       <li>
         <strong>Spam protection.</strong> When you start filling in the form, Google reCAPTCHA looks at signals from your
@@ -79,7 +79,7 @@ import ContactEmail from '../components/ContactEmail.vue';
     <ul>
       <li>
         <strong>Companies that run the site for us:</strong> Google (hosting, form handling, analytics and spam protection),
-        Resend (delivers the form to our inbox) and our email provider.
+        Resend and Cloudflare (which deliver the form to our inbox) and our email provider.
       </li>
       <li><strong>Authorities,</strong> if the law requires it.</li>
     </ul>
