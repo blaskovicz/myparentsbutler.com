@@ -1,13 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from './views/HomeView.vue';
+import LegalView from './views/LegalView.vue';
 
 const HOME_TITLE = document.title;
 
 export const router = createRouter({
   history: createWebHistory(),
+  // Pages are imported up front. Each deploy removes the old files, so a page loaded
+  // on demand would fail for anyone who already had the site open.
   routes: [
     { path: '/', component: HomeView },
-    { path: '/legal', component: () => import('./views/LegalView.vue'), meta: { title: 'Terms and Privacy | My Parents’ Butler' } },
+    { path: '/legal', component: LegalView, meta: { title: 'Terms and Privacy | My Parents’ Butler' } },
     { path: '/:rest(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, _from, saved) {

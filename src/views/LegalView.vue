@@ -5,7 +5,7 @@ import ContactEmail from '../components/ContactEmail.vue';
 <template>
   <main id="main" class="wrap legal">
     <h1>Terms of Use</h1>
-    <p class="effective" data-placeholder="Legal page effective date">Effective date: [launch date]</p>
+    <p class="effective">Effective date: December 31, 2026</p>
 
     <h2>1. About these terms</h2>
     <p>
