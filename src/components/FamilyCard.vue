@@ -8,7 +8,7 @@ const families = [
     tab: 'Dad',
     headline: 'dad’s',
     tasks: [
-      ['Book the eye doctor', 'We booked the eye doctor for Thursday'],
+      ['Book Dad’s yearly eye exam', 'We got him in with his eye doctor Thursday'],
       ['Stop missing the electric bill', 'We walked Dad through autopay'],
       ['Go through that pile of mail', 'Mostly junk, plus one form for Dad to sign'],
     ],
@@ -31,7 +31,7 @@ const families = [
     headline: 'in-laws’',
     tasks: [
       ['Stop all those catalogs', 'We called and canceled six catalogs'],
-      ['Book the dentist for both of them', 'We booked both dentist visits for March 3'],
+      ['Book both of their dental checkups', 'We booked their usual dentist for March 3'],
       ['Get the furnace checked', 'We booked the furnace guy for Tuesday'],
     ],
     needsYou: 'make sure they’re home Tuesday',
