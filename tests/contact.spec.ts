@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatEmail, parseContact } from '../functions/src/contact';
+import { renderContactHtml } from '../functions/src/emailTemplate';
 
 const good = {
   name: 'Test Person',
@@ -52,5 +53,30 @@ describe('formatEmail', () => {
     if (result.kind !== 'ok') throw new Error('expected ok');
     expect(formatEmail(result.message, true).subject).toBe('[staging] New message from Test Person');
     expect(formatEmail(result.message, false).subject).toBe('New message from Test Person');
+  });
+});
+
+describe('renderContactHtml', () => {
+  const render = (change: object) => {
+    const result = parseContact({ ...good, ...change });
+    if (result.kind !== 'ok') throw new Error('expected ok');
+    return renderContactHtml(result.message, 'Subject');
+  };
+
+  it('shows what the person sent', () => {
+    const html = render({ phone: '(203) 555-0100', message: 'Line one\nLine two' });
+    for (const text of ['Test Person', 'test@example.com', '(203) 555-0100', 'Weekly mail pickup', 'Line one<br>Line two']) {
+      expect(html).toContain(text);
+    }
+  });
+
+  it('never lets a message add its own HTML', () => {
+    const html = render({ name: '<b>x</b>', message: '<script>alert(1)</script><a href="http://bad.example">click</a>' });
+    expect(html).not.toMatch(/<script|<b>x|href="http:\/\/bad/);
+    expect(html).toContain('&lt;script&gt;');
+  });
+
+  it('leaves out rows with nothing in them', () => {
+    expect(render({ helpFor: '', interests: [] })).not.toMatch(/Phone|Needs a hand|Wants help with/);
   });
 });
