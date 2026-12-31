@@ -13,6 +13,7 @@ const families = [
       ['Open that pile of mail', 'We tossed the junk and kept one letter'],
     ],
     needsYou: 'sign the insurance form by Friday',
+    thenWe: ['You signed it.', 'We sent it in.'],
   },
   {
     tab: 'Mom',
@@ -23,6 +24,7 @@ const families = [
       ['Figure out grocery delivery', 'We set up Tuesday grocery delivery'],
     ],
     needsYou: 'pick which oil company you like',
+    thenWe: ['You picked one.', 'We booked the delivery.'],
   },
   {
     tab: 'The in-laws',
@@ -33,23 +35,28 @@ const families = [
       ['Find the insurance card', 'We got a new insurance card sent'],
     ],
     needsYou: 'who’s driving them on the 14th?',
+    thenWe: ['Your brother’s driving.', 'We sent him the details.'],
   },
 ];
 
 // How long each part lasts, in milliseconds.
 const BEFORE_FIRST_CHECK = 1800;
 const BETWEEN_CHECKS = 1500;
-const READING_TIME = 6000;
+const YOUR_TURN = 3500;
+const READING_TIME = 5000;
 
 const emit = defineEmits<{ family: [headline: string] }>();
 
 const current = ref(0);
 const ticked = ref(0);
 const family = computed(() => families[current.value]!);
-const finished = computed(() => ticked.value > family.value.tasks.length);
+// Our tasks come first, then the one that needs you, then we finish that one too.
+const yourTurn = computed(() => ticked.value > family.value.tasks.length);
+const allDone = computed(() => ticked.value > family.value.tasks.length + 1);
 
 const status = computed(() => {
-  if (finished.value) return `We did ${family.value.tasks.length}. You do 1.`;
+  if (allDone.value) return 'All done this week.';
+  if (yourTurn.value) return `We did ${family.value.tasks.length}. You do 1.`;
   return ticked.value === 0 ? 'Leave it with us.' : 'Your butler’s on it…';
 });
 
@@ -65,7 +72,8 @@ function play(index: number, keepGoing: boolean) {
 
   const step = () => {
     ticked.value += 1;
-    if (!finished.value) timer = setTimeout(step, BETWEEN_CHECKS);
+    if (!yourTurn.value) timer = setTimeout(step, BETWEEN_CHECKS);
+    else if (!allDone.value) timer = setTimeout(step, YOUR_TURN);
     else if (keepGoing && index < families.length - 1) timer = setTimeout(() => play(index + 1, true), READING_TIME);
   };
   timer = setTimeout(step, BEFORE_FIRST_CHECK);
@@ -114,7 +122,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <p class="butler">
-      <img src="/favicon.svg" alt="" width="34" height="34" :class="{ busy: ticked > 0 && !finished }" />
+      <img src="/favicon.svg" alt="" width="34" height="34" :class="{ busy: ticked > 0 && !yourTurn }" />
       <Transition name="swap" mode="out-in"><span :key="status">{{ status }}</span></Transition>
     </p>
     <ul :key="current">
@@ -123,7 +131,12 @@ onBeforeUnmount(() => {
           <span :key="index < ticked ? 'done' : 'todo'">{{ index < ticked ? done : todo }}</span>
         </Transition>
       </li>
-      <li class="you" :class="{ shown: finished }"><strong>For you:</strong> {{ family.needsYou }}</li>
+      <li class="you" :class="{ shown: yourTurn, closed: allDone }">
+        <Transition name="swap" mode="out-in">
+          <span v-if="allDone" key="closed">{{ family.thenWe[0] }} <strong>{{ family.thenWe[1] }}</strong></span>
+          <span v-else key="open"><strong>For you:</strong> {{ family.needsYou }}</span>
+        </Transition>
+      </li>
     </ul>
   </figure>
 </template>
