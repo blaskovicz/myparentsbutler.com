@@ -73,15 +73,10 @@ export function renderContactHtml(m: ContactMessage, subject: string): string {
         </tr>
         <tr>
           <td style="padding:34px 32px 36px;">
-            <p style="margin:0 0 4px;color:#55615a;font-size:16px;">Someone could use a hand</p>
+            <p style="margin:0 0 4px;color:#55615a;font-size:16px;">New message from</p>
             <h1 style="margin:0 0 22px;color:#15362c;font-family:${SERIF};font-size:30px;line-height:1.2;">${name}</h1>
             ${message}
-            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:26px 0 28px;border-bottom:1px solid #e8dec6;">${details}</table>
-            <table cellpadding="0" cellspacing="0" role="presentation"><tr>
-              <td style="border-radius:999px;background:#1f4a3d;">
-                <a href="${mailto}" style="display:inline-block;padding:14px 30px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none;">Write back to ${name}</a>
-              </td>
-            </tr></table>
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:26px 0 0;border-bottom:1px solid #e8dec6;">${details}</table>
           </td>
         </tr>
         <tr>
