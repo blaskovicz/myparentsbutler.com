@@ -18,6 +18,10 @@
         "source": "**",
         "headers": [
           {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
             "key": "X-Content-Type-Options",
             "value": "nosniff"
           },
@@ -28,15 +32,6 @@
           {
             "key": "X-Frame-Options",
             "value": "DENY"
-          }
-        ]
-      },
-      {
-        "source": "@(/|/legal)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
           }
         ]
       },
