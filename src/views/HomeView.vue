@@ -214,7 +214,7 @@ const questions = [
             <p>We get written permission before we look at any mail or make a call for them.</p>
           </li>
           <li>
-            <h3>We stay away from the money</h3>
+            <h3>You keep the checkbook</h3>
             <p>No passwords, no checks, no payments. Your family approves and pays for everything.</p>
           </li>
           <li>
