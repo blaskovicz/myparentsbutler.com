@@ -179,15 +179,28 @@ const questions = [
       </div>
     </section>
 
-    <section class="wrap about" aria-labelledby="about-title" data-placeholder="Her story and photo">
-      <div class="photo" aria-hidden="true"><img src="/favicon.svg" alt="" width="88" height="88" /></div>
-      <div>
-        <h2 id="about-title">Who you’ll be working with</h2>
-        <p class="draft">
-          [Draft: two or three sentences from her. Who she is, what she’s organized or cared for before, and why a family
-          can trust her with their dad’s mail.]
-        </p>
-        <p>You’ll have one person who gets to know your family, not a call center.</p>
+    <section class="wrap" aria-labelledby="trust-title">
+      <div class="trust">
+        <h2 id="trust-title">It’s a lot of trust. Here’s how we earn it.</h2>
+        <p class="section-lead">We make sure you’re comfortable every step of the way.</p>
+        <ul>
+          <li>
+            <h3>You meet us first</h3>
+            <p>The first call is free. Ask us anything, and nothing starts until you say so.</p>
+          </li>
+          <li>
+            <h3>Your parent has a say</h3>
+            <p>We get written permission before we look at any mail or make a call for them.</p>
+          </li>
+          <li>
+            <h3>We stay away from the money</h3>
+            <p>No passwords, no checks, no payments. Your family approves and pays for everything.</p>
+          </li>
+          <li>
+            <h3>You always know what’s going on</h3>
+            <p>You get a short update every week, from the same person every time. No call center.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
