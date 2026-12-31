@@ -1,4 +1,4 @@
-import { CONFIRMATION, CONFIRMATION_HEADLINE, CONFIRMATION_SAFETY, type ContactMessage } from './contact';
+import { CONFIRMATION, CONFIRMATION_HEADLINE, type ContactMessage } from './contact';
 
 /** The branded emails the contact form sends. Tables and inline styles, because email apps need them. */
 
@@ -109,8 +109,7 @@ export function renderConfirmationHtml(subject: string): string {
   return layout(
     subject,
     `<h1 style="margin:0 0 18px;color:#15362c;font-family:${SERIF};font-size:30px;line-height:1.2;">${escapeHtml(CONFIRMATION_HEADLINE)}</h1>
-            ${CONFIRMATION.map((line) => paragraph(escapeHtml(line))).join('')}
-            <p style="margin:26px 0 0;padding:16px 0 0;border-top:1px solid #e8dec6;color:#55615a;font-size:15px;line-height:1.5;">${escapeHtml(CONFIRMATION_SAFETY)}</p>`,
+            ${CONFIRMATION.map((line) => paragraph(escapeHtml(line))).join('')}`,
     `You got this because someone used this address on the contact form at ${SITE_LINK}. If that wasn&rsquo;t you, you can ignore it.`
   );
 }

@@ -85,8 +85,6 @@ export const CONFIRMATION = [
   'Thank you for reaching out to My Parents’ Butler. We received your request and we’re looking it over.',
   'We’ll write back to set up a time to talk. Until then, put your feet up. That’s one thing off your list.',
 ];
-export const CONFIRMATION_SAFETY =
-  'One small thing: please don’t email us passwords, account numbers, Social Security numbers or medical details.';
 
 export function formatConfirmation(fromStaging: boolean): { subject: string; text: string } {
   return {
@@ -94,7 +92,6 @@ export function formatConfirmation(fromStaging: boolean): { subject: string; tex
     text: [
       CONFIRMATION_HEADLINE,
       ...CONFIRMATION,
-      CONFIRMATION_SAFETY,
       'You got this because someone used this address on the contact form at myparentsbutler.com. If that wasn’t you, you can ignore it.',
     ].join('\n\n'),
   };
