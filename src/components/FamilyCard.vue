@@ -30,7 +30,7 @@ const families = [
     tab: 'The in-laws',
     headline: 'in-laws’',
     tasks: [
-      ['Ask about that phone bill', 'We disputed the wrong phone charge'],
+      ['Ask about that phone bill', 'We got the phone bill fixed'],
       ['Sort out two checkups', 'We booked both checkups for one day'],
       ['Find the insurance card', 'We got a new insurance card sent'],
     ],
@@ -53,6 +53,7 @@ const playing = ref(false);
 const autoAdvance = ref(true);
 const hovering = ref(false);
 const pausedByHand = ref(false);
+const started = ref(false);
 
 const family = computed(() => families[current.value]!);
 // Our tasks come first, then the one that needs you, then we finish that one too.
@@ -77,6 +78,7 @@ let observer: IntersectionObserver | undefined;
 const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function show(index: number) {
+  started.value = true;
   current.value = index;
   emit('family', families[index]!.headline);
   ticked.value = motionOff() ? 99 : 0;
@@ -89,6 +91,33 @@ function next() {
   else if (autoAdvance.value && current.value < families.length - 1) show(current.value + 1);
   else playing.value = false;
   if (allDone.value && !(autoAdvance.value && current.value < families.length - 1)) playing.value = false;
+}
+
+/** The skip button. Works while paused too, so people can click through at their own pace. */
+function skip() {
+  if (allDone.value) show((current.value + 1) % families.length);
+  else next();
+}
+
+/** The rewind button. From the first step, it goes back to the end of the family before. */
+function rewind() {
+  if (ticked.value > 0) {
+    ticked.value -= 1;
+  } else {
+    show((current.value + families.length - 1) % families.length);
+    ticked.value = family.value.tasks.length + 2;
+  }
+  playing.value = true;
+}
+
+function playOrPause() {
+  if (playing.value) {
+    pausedByHand.value = !pausedByHand.value;
+  } else {
+    pausedByHand.value = false;
+    hovering.value = false;
+    show(current.value);
+  }
 }
 
 function choose(index: number) {
@@ -149,12 +178,18 @@ onBeforeUnmount(() => observer?.disconnect());
         </Transition>
       </li>
     </ul>
-    <div class="countdown" :class="{ idle: !playing }">
+    <div v-if="started" class="countdown">
       <div class="track" aria-hidden="true">
         <div v-if="playing" :key="`${current}-${ticked}`" class="bar" :style="{ animationDuration: `${wait}ms` }" @animationend="next"></div>
       </div>
-      <button type="button" :disabled="!playing" :aria-label="pausedByHand ? 'Play the example' : 'Pause the example'" @click="pausedByHand = !pausedByHand">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paused ? 'M8 5.500v13l11-6.500z' : 'M8 5.500v13M16 5.500v13'" /></svg>
+      <button type="button" aria-label="Go back a step" @click="rewind">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 6.500v11l-7-5.500zM11 6.500v11l-7-5.500z" /></svg>
+      </button>
+      <button type="button" :aria-label="!playing ? 'Play it again' : pausedByHand ? 'Play the example' : 'Pause the example'" @click="playOrPause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paused || !playing ? 'M8 5.500v13l11-6.500z' : 'M8 5.500v13M16 5.500v13'" /></svg>
+      </button>
+      <button type="button" aria-label="Skip to the next step" @click="skip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 6.500v11l7-5.500zM13 6.500v11l7-5.500z" /></svg>
       </button>
     </div>
   </figure>

@@ -81,14 +81,14 @@ main > section.wrap { padding-block: 2.75rem; }
 .update .you.closed { background: var(--green-soft); }
 .update .you.closed::before { content: ""; transform: scale(1.12); background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.500 3.500 3.500L17 9'/%3E%3C/svg%3E") center / 1.4rem; }
 
-.countdown { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; padding-top: 1.4rem; transition: opacity 0.4s; }
-.countdown.idle { opacity: 0; pointer-events: none; }
-.track { flex: 1; height: 0.4rem; border-radius: 999px; background: var(--sand); overflow: hidden; }
+.countdown { display: flex; align-items: center; gap: 0.55rem; margin-top: auto; min-height: 3.8rem; padding-top: 1.4rem; }
+.track { flex: 1; margin-right: 0.35rem; height: 0.4rem; border-radius: 999px; background: var(--sand); overflow: hidden; }
 .bar { height: 100%; border-radius: inherit; background: var(--brass); transform-origin: left; animation: run-out linear forwards; }
 @keyframes run-out { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .paused .bar, .paused .butler img { animation-play-state: paused; }
 .paused .bar { background: #b5a988; }
 .countdown button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+.countdown button:hover { background: var(--green-soft); }
 .countdown svg { width: 1.2rem; height: 1.2rem; fill: var(--green); stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 .whose { display: inline-block; color: #96680f; }
